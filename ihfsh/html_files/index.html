@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поиск данных</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 40px auto; padding: 0 16px; }
+        input[type="text"] { width: 100%; padding: 8px; box-sizing: border-box; margin-bottom: 8px; }
+        button { padding: 8px 16px; cursor: pointer; }
+        table { border-collapse: collapse; margin-top: 20px; width: 100%; }
+        td { border: 1px solid #ccc; padding: 6px 10px; word-break: break-all; }
+        td:first-child { font-weight: bold; width: 35%; }
+        .error { color: #b00020; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h2>Поиск данных по ID</h2>
+
+    <form method="get" action="/">
+        <input type="text" name="id" placeholder="Введите UUID" value="{{ searched_id or '' }}" required>
+        <button type="submit">Найти</button>
+    </form>
+
+    {% if searched_id %}
+        {% if item %}
+            <table>
+                <tr><td>ID</td><td>{{ item.id }}</td></tr>
+                <tr><td>Name</td><td>{{ item.name }}</td></tr>
+                <tr><td>Value</td><td>{{ item.value }}</td></tr>
+                <tr><td>Timestamp</td><td>{{ item.timestamp }}</td></tr>
+            </table>
+        {% else %}
+            <p class="error">Запись с ID {{ searched_id }} не найдена.</p>
+        {% endif %}
+    {% endif %}
+</body>
+</html>

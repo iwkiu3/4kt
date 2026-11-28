@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: mydb
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+  stan:
+    image: nats-streaming:latest
+    command: "-store file -dir /data -cid my-cluster -m 8222"
+    ports:
+      - "4222:4222"   
+      - "8222:8222"   
+    volumes:
+      - stan_data:/data
+
+volumes:
+  pgdata:
+  stan_data:
